@@ -128,7 +128,7 @@ All env vars (with defaults):
 
 This is a lab project. Things that work, things that don't, things to do next:
 
-- [ ] `voyageai` is listed in `pyproject.toml` but **not currently wired in** — OpenAI embeddings are used. Either remove the dep or add a Voyage embedding adapter behind an env flag.
+- `voyageai` is a **required** dependency even though embeddings use OpenAI: `lightrag.llm.anthropic` (which provides `anthropic_complete`) does an unconditional module-level `import voyageai`, so the server won't start without it. It cannot be dropped without patching upstream `lightrag-hku`. A Voyage embedding adapter behind an env flag remains a possible future addition.
 - [ ] No `delete` / `clear KG` tool. To reset, delete `$LIGHTRAG_STORAGE` and restart the server.
 - [ ] No streaming back to the MCP client — long queries block until LightRAG finishes synthesizing.
 - [ ] No tests yet.
